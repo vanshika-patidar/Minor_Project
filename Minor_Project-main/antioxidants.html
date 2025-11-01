@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antioxidants - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nutrient-header {
+            background-color: #9b59b6;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nutrient-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nutrient-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .antioxidants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .antioxidant-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .antioxidant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .antioxidant-content {
+            display: none;
+            padding: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .antioxidant-header {
+            padding: 20px;
+            background-color: #9b59b6;
+            color: white;
+            text-align: center;
+        }
+        
+        .antioxidant-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .antioxidant-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .antioxidant-header {
+            position: relative;
+        }
+        
+        .antioxidant-header::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .antioxidant-card.active .antioxidant-header::after {
+            content: '-';
+        }
+        
+        .antioxidant-card.active .antioxidant-content {
+            display: block;
+            height: auto;
+        }
+        
+        .antioxidant-info {
+            margin-bottom: 20px;
+        }
+        
+        .antioxidant-info h4 {
+            color: #9b59b6;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .antioxidant-info p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .antioxidant-info ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .antioxidant-info li {
+            margin-bottom: 5px;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .food-item {
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        
+        .ai-recommendation {
+            background-color: #f8f9fa;
+            border-left: 4px solid #9b59b6;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .ai-recommendation h4 {
+            color: #9b59b6;
+            margin-bottom: 10px;
+        }
+        
+        .ai-recommendation p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #9b59b6;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-btn:hover {
+            background-color: #8e44ad;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .antioxidants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nutrient-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="symptoms.html" class="nav-btn">Symptom Checker</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact</a></li>
+                    <li><a href="login.html" class="nav-btn login-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="nutrient-header">
+            <h2>Antioxidants</h2>
+            <p>Antioxidants are compounds that help protect your cells against free radicals, which may play a role in heart disease, cancer and other diseases. Learn about different types of antioxidants and their health benefits.</p>
+        </section>
+
+        <section class="antioxidants-grid">
+            <!-- Flavonoids -->
+            <div class="antioxidant-card">
+                <div class="antioxidant-header">
+                    <h3>Flavonoids</h3>
+                    <p>Plant-based antioxidants</p>
+                </div>
+                <div class="antioxidant-content">
+                    <div class="antioxidant-info">
+                        <h4>What are Flavonoids?</h4>
+                        <p>Flavonoids are a diverse group of phytonutrients (plant chemicals) found in almost all fruits and vegetables. They are powerful antioxidants with anti-inflammatory and immune system benefits.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Reduce inflammation</li>
+                            <li>Support cardiovascular health</li>
+                            <li>May help prevent certain cancers</li>
+                            <li>Support brain health and cognition</li>
+                            <li>Anti-aging properties</li>
+                        </ul>
+                        
+                        <h4>Types of Flavonoids:</h4>
+                        <ul>
+                            <li><strong>Flavonols:</strong> Found in onions, leeks, broccoli</li>
+                            <li><strong>Flavones:</strong> Found in parsley, celery, hot peppers</li>
+                            <li><strong>Flavanones:</strong> Found in citrus fruits</li>
+                            <li><strong>Anthocyanidins:</strong> Found in berries, grapes, wine</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Berries</span>
+                            <span class="food-item">Citrus fruits</span>
+                            <span class="food-item">Tea</span>
+                            <span class="food-item">Red wine</span>
+                            <span class="food-item">Dark chocolate</span>
+                            <span class="food-item">Onions</span>
+                            <span class="food-item">Apples</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carotenoids -->
+            <div class="antioxidant-card">
+                <div class="antioxidant-header">
+                    <h3>Carotenoids</h3>
+                    <p>Pigments in colorful fruits and vegetables</p>
+                </div>
+                <div class="antioxidant-content">
+                    <div class="antioxidant-info">
+                        <h4>What are Carotenoids?</h4>
+                        <p>Carotenoids are pigments responsible for the bright colors of many fruits and vegetables. They act as antioxidants in the body and some can be converted to vitamin A.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Support eye health and vision</li>
+                            <li>Protect skin from UV damage</li>
+                            <li>Support immune function</li>
+                            <li>May reduce risk of certain cancers</li>
+                            <li>Support cardiovascular health</li>
+                        </ul>
+                        
+                        <h4>Types of Carotenoids:</h4>
+                        <ul>
+                            <li><strong>Beta-carotene:</strong> Found in carrots, sweet potatoes</li>
+                            <li><strong>Lycopene:</strong> Found in tomatoes, watermelon</li>
+                            <li><strong>Lutein & Zeaxanthin:</strong> Found in leafy greens, important for eye health</li>
+                            <li><strong>Astaxanthin:</strong> Found in salmon, krill, algae</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Carrots</span>
+                            <span class="food-item">Sweet potatoes</span>
+                            <span class="food-item">Tomatoes</span>
+                            <span class="food-item">Leafy greens</span>
+                            <span class="food-item">Bell peppers</span>
+                            <span class="food-item">Salmon</span>
+                            <span class="food-item">Pumpkin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polyphenols -->
+            <div class="antioxidant-card">
+                <div class="antioxidant-header">
+                    <h3>Polyphenols</h3>
+                    <p>Micronutrients with antioxidant properties</p>
+                </div>
+                <div class="antioxidant-content">
+                    <div class="antioxidant-info">
+                        <h4>What are Polyphenols?</h4>
+                        <p>Polyphenols are micronutrients that we get through certain plant-based foods. They're packed with antioxidants and potential health benefits.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Powerful antioxidant properties</li>
+                            <li>May reduce risk of cardiovascular disease</li>
+                            <li>Anti-inflammatory effects</li>
+                            <li>Support gut health</li>
+                            <li>May help regulate blood sugar</li>
+                            <li>Potential neuroprotective effects</li>
+                        </ul>
+                        
+                        <h4>Types of Polyphenols:</h4>
+                        <ul>
+                            <li><strong>Resveratrol:</strong> Found in grapes, wine, berries</li>
+                            <li><strong>Curcumin:</strong> Found in turmeric</li>
+                            <li><strong>EGCG:</strong> Found in green tea</li>
+                            <li><strong>Ellagic acid:</strong> Found in berries and nuts</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Green tea</span>
+                            <span class="food-item">Red wine</span>
+                            <span class="food-item">Dark chocolate</span>
+                            <span class="food-item">Berries</span>
+                            <span class="food-item">Turmeric</span>
+                            <span class="food-item">Olive oil</span>
+                            <span class="food-item">Nuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-recommendation">
+            <h4>Personalized Antioxidant Recommendations</h4>
+            <p>Our AI can analyze your health profile, lifestyle factors, and dietary preferences to provide personalized recommendations for antioxidant intake. Get a customized plan that optimizes your antioxidant consumption for maximum health benefits.</p>
+            <a href="#" class="ai-btn feature-btn">Get Personalized Recommendations</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>NutriGuide</h3>
+                <p>Your guide to natural nutrition and healing through food.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vitamins.html">Vitamins</a></li>
+                    <li><a href="minerals.html">Minerals</a></li>
+                    <li><a href="proteins.html">Proteins</a></li>
+                    <li><a href="carbohydrates.html">Carbohydrates</a></li>
+                    <li><a href="fats.html">Fats</a></li>
+                    <li><a href="antioxidants.html">Antioxidants</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: (123) 456-7890</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">FB</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">IG</a>
+                    <a href="#" class="social-icon">YT</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Toggle antioxidant cards
+        const antioxidantCards = document.querySelectorAll('.antioxidant-card');
+        
+        antioxidantCards.forEach(card => {
+            const header = card.querySelector('.antioxidant-header');
+            
+            header.addEventListener('click', () => {
+                // Close all other cards
+                antioxidantCards.forEach(otherCard => {
+                    if (otherCard !== card && otherCard.classList.contains('active')) {
+                        otherCard.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current card
+                card.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

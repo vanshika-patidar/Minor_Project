@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link rel="stylesheet" href="ml_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .symptom-header {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .symptom-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .symptom-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .symptom-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .symptom-form {
+            margin-bottom: 30px;
+        }
+        
+        .symptom-form h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .symptom-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .symptom-checkbox {
+            display: flex;
+            align-items: center;
+        }
+        
+        .symptom-checkbox input {
+            margin-right: 10px;
+        }
+        
+        .symptom-checkbox label {
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 200px;
+            padding: 12px;
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+        
+        .submit-btn:hover {
+            background-color: #5649c0;
+            transform: translateY(-3px);
+        }
+        
+        .results-container {
+            display: none;
+            margin-top: 40px;
+        }
+        
+        .results-container h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .vitamin-result {
+            background-color: #f0f9ff;
+            border: 1px solid #d6eaf8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .vitamin-result h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .vitamin-result p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .vitamin-result .match-percentage {
+            font-weight: 600;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .vitamin-result .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .vitamin-result .food-item {
+            background-color: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+        
+        .vitamin-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .vitamin-link:hover {
+            background-color: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .symptom-checkboxes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="vitamins.html" class="nav-btn">Vitamins</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for vitamin deficiencies...">
+                <button id="search-btn">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="symptom-header">
+            <h2>Symptom Checker</h2>
+            <p>Select the symptoms you're experiencing to discover potential vitamin deficiencies and get personalized nutrition recommendations.</p>
+        </section>
+        
+        <div class="symptom-container">
+            <div class="symptom-form">
+                <h3>Select Your Symptoms</h3>
+                <div class="symptom-checkboxes">
+                    <!-- Vitamin A Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="night-blindness" name="symptoms" value="night-blindness" data-vitamin="A">
+                        <label for="night-blindness">Night blindness</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="dry-eyes" name="symptoms" value="dry-eyes" data-vitamin="A">
+                        <label for="dry-eyes">Dry eyes</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="dry-skin" name="symptoms" value="dry-skin" data-vitamin="A,B7">
+                        <label for="dry-skin">Dry skin</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="throat-infections" name="symptoms" value="throat-infections" data-vitamin="A">
+                        <label for="throat-infections">Frequent throat infections</label>
+                    </div>
+                    
+                    <!-- Vitamin B1 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="fatigue" name="symptoms" value="fatigue" data-vitamin="B1,B2,B3,B5,B6,B9,B12,C,D">
+                        <label for="fatigue">Fatigue</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="irritability" name="symptoms" value="irritability" data-vitamin="B1,B6">
+                        <label for="irritability">Irritability</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="poor-memory" name="symptoms" value="poor-memory" data-vitamin="B1,B12">
+                        <label for="poor-memory">Poor memory</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="loss-of-appetite" name="symptoms" value="loss-of-appetite" data-vitamin="B1,B6,B12">
+                        <label for="loss-of-appetite">Loss of appetite</label>
+                    </div>
+                    
+                    <!-- Vitamin B2 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="sore-throat" name="symptoms" value="sore-throat" data-vitamin="B2">
+                        <label for="sore-throat">Sore throat</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="swollen-tongue" name="symptoms" value="swollen-tongue" data-vitamin="B2,B3,B6,B9,B12">
+                        <label for="swollen-tongue">Swollen tongue</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="cracked-lips" name="symptoms" value="cracked-lips" data-vitamin="B2,B3,B6">
+                        <label for="cracked-lips">Cracked lips</label>
+                    </div>
+                    
+                    <!-- Vitamin B3 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="skin-rash" name="symptoms" value="skin-rash" data-vitamin="B3,B7">
+                        <label for="skin-rash">Skin rash</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="diarrhea" name="symptoms" value="diarrhea" data-vitamin="B3,B12">
+                        <label for="diarrhea">Diarrhea</label>
+                    </div>
+                    
+                    <!-- Vitamin B5 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="headache" name="symptoms" value="headache" data-vitamin="B5,B6,B9,D">
+                        <label for="headache">Headache</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="insomnia" name="symptoms" value="insomnia" data-vitamin="B5,D">
+                        <label for="insomnia">Insomnia</label>
+                    </div>
+                    
+                    <!-- Vitamin B6 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="confusion" name="symptoms" value="confusion" data-vitamin="B6,B12">
+                        <label for="confusion">Confusion</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="depression" name="symptoms" value="depression" data-vitamin="B6,B9,B12,D">
+                        <label for="depression">Depression</label>
+                    </div>
+                    
+                    <!-- Vitamin B7 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="hair-loss" name="symptoms" value="hair-loss" data-vitamin="B7,D">
+                        <label for="hair-loss">Hair loss</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="brittle-nails" name="symptoms" value="brittle-nails" data-vitamin="B7">
+                        <label for="brittle-nails">Brittle nails</label>
+                    </div>
+                    
+                    <!-- Vitamin B9 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="weakness" name="symptoms" value="weakness" data-vitamin="B9,B12,C,D">
+                        <label for="weakness">Weakness</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="shortness-of-breath" name="symptoms" value="shortness-of-breath" data-vitamin="B9,B12">
+                        <label for="shortness-of-breath">Shortness of breath</label>
+                    </div>
+                    
+                    <!-- Vitamin B12 Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="numbness-tingling" name="symptoms" value="numbness-tingling" data-vitamin="B12">
+                        <label for="numbness-tingling">Numbness or tingling</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="balance-problems" name="symptoms" value="balance-problems" data-vitamin="B12">
+                        <label for="balance-problems">Balance problems</label>
+                    </div>
+                    
+                    <!-- Vitamin C Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="bleeding-gums" name="symptoms" value="bleeding-gums" data-vitamin="C">
+                        <label for="bleeding-gums">Bleeding gums</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="easy-bruising" name="symptoms" value="easy-bruising" data-vitamin="C,K">
+                        <label for="easy-bruising">Easy bruising</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="slow-wound-healing" name="symptoms" value="slow-wound-healing" data-vitamin="C,A">
+                        <label for="slow-wound-healing">Slow wound healing</label>
+                    </div>
+                    
+                    <!-- Vitamin D Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="bone-pain" name="symptoms" value="bone-pain" data-vitamin="D">
+                        <label for="bone-pain">Bone pain</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="muscle-weakness" name="symptoms" value="muscle-weakness" data-vitamin="D">
+                        <label for="muscle-weakness">Muscle weakness</label>
+                    </div>
+                    
+                    <!-- Vitamin E Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="muscle-weakness-e" name="symptoms" value="muscle-weakness-e" data-vitamin="E">
+                        <label for="muscle-weakness-e">Muscle weakness</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="vision-problems" name="symptoms" value="vision-problems" data-vitamin="E,A">
+                        <label for="vision-problems">Vision problems</label>
+                    </div>
+                    
+                    <!-- Vitamin K Deficiency Symptoms -->
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="excessive-bleeding" name="symptoms" value="excessive-bleeding" data-vitamin="K">
+                        <label for="excessive-bleeding">Excessive bleeding</label>
+                    </div>
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="blood-in-urine" name="symptoms" value="blood-in-urine" data-vitamin="K">
+                        <label for="blood-in-urine">Blood in urine</label>
+                    </div>
+                </div>
+                
+                <button id="check-symptoms" class="submit-btn">Check Symptoms</button>
+            </div>
+            
+            <div id="results" class="results-container">
+                <h3>Potential Vitamin Deficiencies</h3>
+                <div id="vitamin-results"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script src="search.js"></script>
+<script src="user-profile.js"></script>
+    <script src="ml_integration.js"></script>
+    <script>
+        // Function to analyze symptoms and display results (will be enhanced by ml_integration.js)
+        // This is kept for backward compatibility
+        document.getElementById('check-symptoms').addEventListener('click', function() {
+            const selectedSymptoms = document.querySelectorAll('input[name="symptoms"]:checked');
+            
+            if (selectedSymptoms.length === 0) {
+                alert('Please select at least one symptom.');
+                return;
+            }
+            
+            // Count vitamin matches
+            const vitaminMatches = {};
+            
+            selectedSymptoms.forEach(symptom => {
+                const vitamins = symptom.dataset.vitamin.split(',');
+                
+                vitamins.forEach(vitamin => {
+                    if (vitaminMatches[vitamin]) {
+                        vitaminMatches[vitamin]++;
+                    } else {
+                        vitaminMatches[vitamin] = 1;
+                    }
+                });
+            });
+            
+            // Sort vitamins by match count (highest first)
+            const sortedVitamins = Object.keys(vitaminMatches).sort((a, b) => {
+                return vitaminMatches[b] - vitaminMatches[a];
+            });
+            
+            // Display results
+            const resultsContainer = document.getElementById('vitamin-results');
+            resultsContainer.innerHTML = '';
+            
+            if (sortedVitamins.length === 0) {
+                resultsContainer.innerHTML = '<p>No vitamin deficiencies matched your symptoms.</p>';
+            } else {
+                sortedVitamins.forEach(vitamin => {
+                    const matchPercentage = Math.round((vitaminMatches[vitamin] / selectedSymptoms.length) * 100);
+                    const vitaminInfo = vitaminDatabase[vitamin];
+                    
+                    if (vitaminInfo) {
+                        const resultHTML = `
+                            <div class="vitamin-result">
+                                <h4>${vitaminInfo.name}</h4>
+                                <p class="match-percentage">${matchPercentage}% symptom match</p>
+                                <p>${vitaminInfo.description}</p>
+                                <p><strong>Food Sources:</strong></p>
+                                <div class="food-sources">
+                                    ${vitaminInfo.foodSources.map(food => `<span class="food-item">${food}</span>`).join('')}
+                                </div>
+                                <a href="${vitaminInfo.pageLink}" class="vitamin-link">Learn more about ${vitaminInfo.name}</a>
+                            </div>
+                        `;
+                        
+                        resultsContainer.innerHTML += resultHTML;
+                    }
+                });
+            }
+            
+            // Show results section
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

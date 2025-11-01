@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fats - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nutrient-header {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nutrient-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nutrient-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .fats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .fat-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .fat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fat-content {
+            display: none;
+            padding: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .fat-header {
+            padding: 20px;
+            background-color: #6c5ce7;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .fat-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .fat-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .fat-header::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .fat-card.active .fat-header::after {
+            content: '-';
+        }
+        
+        .fat-card.active .fat-content {
+            display: block;
+            height: auto;
+        }
+        
+        .fat-section {
+            margin-bottom: 15px;
+        }
+        
+        .fat-section h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .fat-section p, .fat-section ul {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .fat-section ul {
+            padding-left: 20px;
+        }
+        
+        .fat-section ul li {
+            margin-bottom: 5px;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .food-item {
+            background-color: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+        
+        .deficiency-symptoms {
+            background-color: #fff3f3;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .deficiency-symptoms h5 {
+            color: #e74c3c;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .ai-recommendation {
+            background-color: #f0f9ff;
+            border: 1px dashed #3498db;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .ai-recommendation h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .ai-recommendation p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .fats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nutrient-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Fat Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for nutrient deficiencies...">
+                <button id="search-btn">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="nutrient-header">
+            <h2>Essential Fats</h2>
+            <p>Dietary fats are essential nutrients that provide energy, support cell growth, protect organs, and help your body absorb certain nutrients. There are different types of fats, some beneficial and others harmful.</p>
+        </div>
+        
+        <div class="fats-grid">
+            <!-- Omega-3 Fatty Acids -->
+            <div class="fat-card">
+                <div class="fat-header">
+                    <h3>Omega-3 Fatty Acids</h3>
+                    <p>Essential for brain and heart health</p>
+                </div>
+                <div class="fat-content">
+                    <div class="fat-section">
+                        <h4>What are Omega-3 Fatty Acids?</h4>
+                        <p>Omega-3 fatty acids are essential fats that your body cannot produce on its own. They play a crucial role in brain function, heart health, and reducing inflammation.</p>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Reduces inflammation</li>
+                            <li>Lowers risk of heart disease</li>
+                            <li>Supports brain health and cognitive function</li>
+                            <li>May reduce symptoms of depression and anxiety</li>
+                            <li>Promotes eye health</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Food Sources</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Fatty fish (salmon, mackerel)</span>
+                            <span class="food-item">Flaxseeds</span>
+                            <span class="food-item">Chia seeds</span>
+                            <span class="food-item">Walnuts</span>
+                            <span class="food-item">Algal oil</span>
+                        </div>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Dry skin and hair</li>
+                            <li>Fatigue</li>
+                            <li>Poor concentration</li>
+                            <li>Joint pain and stiffness</li>
+                            <li>Heart problems</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>Personalized Recommendation</h4>
+                        <p>Want to know if you're getting enough Omega-3? Our AI can analyze your diet and symptoms.</p>
+                        <a href="#" class="ai-btn">Get Analysis</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Monounsaturated Fats -->
+            <div class="fat-card">
+                <div class="fat-header">
+                    <h3>Monounsaturated Fats</h3>
+                    <p>Heart-healthy fats</p>
+                </div>
+                <div class="fat-content">
+                    <div class="fat-section">
+                        <h4>What are Monounsaturated Fats?</h4>
+                        <p>Monounsaturated fats are healthy fats found in olive oil, nuts, and avocados. They can help reduce bad cholesterol levels and provide nutrients to help develop and maintain your body's cells.</p>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Reduces bad cholesterol levels</li>
+                            <li>Decreases risk of heart disease</li>
+                            <li>Provides vitamin E</li>
+                            <li>Helps with weight loss</li>
+                            <li>Improves insulin sensitivity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Food Sources</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Olive oil</span>
+                            <span class="food-item">Avocados</span>
+                            <span class="food-item">Nuts (almonds, cashews)</span>
+                            <span class="food-item">Peanut butter</span>
+                            <span class="food-item">Olives</span>
+                        </div>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Increased bad cholesterol</li>
+                            <li>Higher risk of heart disease</li>
+                            <li>Vitamin E deficiency</li>
+                            <li>Dry skin</li>
+                            <li>Poor nutrient absorption</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>Personalized Recommendation</h4>
+                        <p>Want to optimize your healthy fat intake? Our AI can analyze your diet and suggest improvements.</p>
+                        <a href="#" class="ai-btn">Get Analysis</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Saturated Fats -->
+            <div class="fat-card">
+                <div class="fat-header">
+                    <h3>Saturated Fats</h3>
+                    <p>Consume in moderation</p>
+                </div>
+                <div class="fat-content">
+                    <div class="fat-section">
+                        <h4>What are Saturated Fats?</h4>
+                        <p>Saturated fats are typically solid at room temperature and are found in animal products and some plant oils. While they should be consumed in moderation, they do play a role in hormone production and cell membrane integrity.</p>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Role in the Body</h4>
+                        <ul>
+                            <li>Provides energy</li>
+                            <li>Helps with hormone production</li>
+                            <li>Supports cell membrane structure</li>
+                            <li>Carries fat-soluble vitamins</li>
+                            <li>Provides satiety</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fat-section">
+                        <h4>Food Sources</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Butter</span>
+                            <span class="food-item">Cheese</span>
+                            <span class="food-item">Red meat</span>
+                            <span class="food-item">Coconut oil</span>
+                            <span class="food-item">Palm oil</span>
+                        </div>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Overconsumption Risks</h5>
+                        <ul>
+                            <li>Increased LDL cholesterol</li>
+                            <li>Higher risk of heart disease</li>
+                            <li>Weight gain</li>
+                            <li>Inflammation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>Personalized Recommendation</h4>
+                        <p>Want to know if your saturated fat intake is appropriate? Our AI can analyze your diet and provide guidance.</p>
+                        <a href="#" class="ai-btn">Get Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Toggle fat cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const fatCards = document.querySelectorAll('.fat-card');
+            
+            fatCards.forEach(card => {
+                const header = card.querySelector('.fat-header');
+                
+                header.addEventListener('click', () => {
+                    // Close all other cards
+                    fatCards.forEach(otherCard => {
+                        if (otherCard !== card && otherCard.classList.contains('active')) {
+                            otherCard.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current card
+                    card.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

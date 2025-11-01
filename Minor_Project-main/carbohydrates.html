@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbohydrates - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nutrient-header {
+            background-color: #e67e22;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nutrient-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nutrient-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .carbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .carb-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .carb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .carb-content {
+            display: none;
+            padding: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .carb-header {
+            padding: 20px;
+            background-color: #e67e22;
+            color: white;
+            text-align: center;
+        }
+        
+        .carb-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .carb-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .carb-header {
+            position: relative;
+        }
+        
+        .carb-header::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .carb-card.active .carb-header::after {
+            content: '-';
+        }
+        
+        .carb-card.active .carb-content {
+            display: block;
+            height: auto;
+        }
+        
+        .carb-info {
+            margin-bottom: 20px;
+        }
+        
+        .carb-info h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .carb-info p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .carb-info ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .carb-info li {
+            margin-bottom: 5px;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .food-item {
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        
+        .ai-recommendation {
+            background-color: #f8f9fa;
+            border-left: 4px solid #e67e22;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .ai-recommendation h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+        
+        .ai-recommendation p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e67e22;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-btn:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .carbs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nutrient-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="symptoms.html" class="nav-btn">Symptom Checker</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact</a></li>
+                    <li><a href="login.html" class="nav-btn login-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="nutrient-header">
+            <h2>Carbohydrates</h2>
+            <p>Carbohydrates are your body's main source of energy. They fuel your brain, kidneys, heart muscles, and central nervous system. Learn about different types of carbs and how they affect your health.</p>
+        </section>
+
+        <section class="carbs-grid">
+            <!-- Simple Carbs -->
+            <div class="carb-card">
+                <div class="carb-header">
+                    <h3>Simple Carbohydrates</h3>
+                    <p>Quick energy sources</p>
+                </div>
+                <div class="carb-content">
+                    <div class="carb-info">
+                        <h4>What are Simple Carbohydrates?</h4>
+                        <p>Simple carbohydrates are made of just one or two sugar molecules. They're quickly digested and provide rapid energy but can cause blood sugar spikes.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Quick energy source</li>
+                            <li>Easily digestible</li>
+                            <li>Useful for immediate energy needs</li>
+                        </ul>
+                        
+                        <h4>Potential Issues:</h4>
+                        <ul>
+                            <li>Blood sugar spikes</li>
+                            <li>Energy crashes</li>
+                            <li>Can contribute to weight gain when consumed in excess</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Fruits</span>
+                            <span class="food-item">Milk</span>
+                            <span class="food-item">White sugar</span>
+                            <span class="food-item">Honey</span>
+                            <span class="food-item">Maple syrup</span>
+                            <span class="food-item">Candy</span>
+                            <span class="food-item">Soft drinks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complex Carbs -->
+            <div class="carb-card">
+                <div class="carb-header">
+                    <h3>Complex Carbohydrates</h3>
+                    <p>Sustained energy release</p>
+                </div>
+                <div class="carb-content">
+                    <div class="carb-info">
+                        <h4>What are Complex Carbohydrates?</h4>
+                        <p>Complex carbohydrates contain longer chains of sugar molecules. They take longer to digest, providing a more sustained release of energy and helping to keep blood sugar levels stable.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Sustained energy release</li>
+                            <li>Better blood sugar control</li>
+                            <li>Higher in fiber and nutrients</li>
+                            <li>Increased feeling of fullness</li>
+                        </ul>
+                        
+                        <h4>Potential Issues:</h4>
+                        <ul>
+                            <li>Refined complex carbs (like white flour) can still cause blood sugar spikes</li>
+                            <li>Some people may have sensitivities to certain grains</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Whole grains</span>
+                            <span class="food-item">Brown rice</span>
+                            <span class="food-item">Oats</span>
+                            <span class="food-item">Quinoa</span>
+                            <span class="food-item">Legumes</span>
+                            <span class="food-item">Sweet potatoes</span>
+                            <span class="food-item">Vegetables</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fiber -->
+            <div class="carb-card">
+                <div class="carb-header">
+                    <h3>Dietary Fiber</h3>
+                    <p>Essential for digestive health</p>
+                </div>
+                <div class="carb-content">
+                    <div class="carb-info">
+                        <h4>What is Dietary Fiber?</h4>
+                        <p>Fiber is a type of complex carbohydrate that your body cannot digest. It passes through your digestive system relatively intact, providing numerous health benefits.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Promotes regular bowel movements</li>
+                            <li>Helps maintain bowel health</li>
+                            <li>Lowers cholesterol levels</li>
+                            <li>Helps control blood sugar levels</li>
+                            <li>Aids in achieving healthy weight</li>
+                        </ul>
+                        
+                        <h4>Types of Fiber:</h4>
+                        <ul>
+                            <li><strong>Soluble fiber:</strong> Dissolves in water, can help lower glucose and cholesterol levels</li>
+                            <li><strong>Insoluble fiber:</strong> Does not dissolve in water, helps food move through digestive system</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Beans</span>
+                            <span class="food-item">Whole grains</span>
+                            <span class="food-item">Nuts</span>
+                            <span class="food-item">Seeds</span>
+                            <span class="food-item">Fruits with skin</span>
+                            <span class="food-item">Vegetables</span>
+                            <span class="food-item">Oats</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-recommendation">
+            <h4>Personalized Carbohydrate Recommendations</h4>
+            <p>Our AI can analyze your health profile, activity level, and goals to provide personalized recommendations for carbohydrate intake. Get a customized plan that optimizes your energy levels and supports your health goals.</p>
+            <a href="#" class="ai-btn feature-btn">Get Personalized Recommendations</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Toggle vitamin cards
+        const carbCards = document.querySelectorAll('.carb-card');
+        
+        carbCards.forEach(card => {
+            const header = card.querySelector('.carb-header');
+            
+            header.addEventListener('click', () => {
+                // Close all other cards
+                carbCards.forEach(otherCard => {
+                    if (otherCard !== card && otherCard.classList.contains('active')) {
+                        otherCard.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current card
+                card.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

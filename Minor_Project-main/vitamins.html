@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamins - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nutrient-header {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nutrient-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nutrient-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .vitamins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .vitamin-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .vitamin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .vitamin-content {
+            display: none;
+            padding: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .vitamin-header {
+            padding: 20px;
+            background-color: #6c5ce7;
+            color: white;
+            text-align: center;
+        }
+        
+        .vitamin-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .vitamin-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .vitamin-header {
+            position: relative;
+        }
+        
+        .vitamin-header::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .vitamin-card.active .vitamin-header::after {
+            content: '-';
+        }
+        
+        .vitamin-card.active .vitamin-content {
+            display: block;
+            height: auto;
+        }
+        
+        .vitamin-section {
+            margin-bottom: 15px;
+        }
+        
+        .vitamin-section h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .vitamin-section p, .vitamin-section ul {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .vitamin-section ul {
+            padding-left: 20px;
+        }
+        
+        .vitamin-section ul li {
+            margin-bottom: 5px;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .food-item {
+            background-color: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+        
+        .deficiency-symptoms {
+            background-color: #fff3f3;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .deficiency-symptoms h5 {
+            color: #e74c3c;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .ai-recommendation {
+            background-color: #f0f9ff;
+            border: 1px dashed #3498db;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .ai-recommendation h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .ai-recommendation p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .vitamins-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nutrient-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="symptoms.html" class="nav-btn">Symptom Checker</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for vitamin deficiencies...">
+                <button id="search-btn">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="nutrient-header">
+            <h2>Vitamins</h2>
+            <p>Vitamins are essential micronutrients that your body needs in small amounts for various metabolic processes. They play crucial roles in immune function, energy production, blood clotting, and maintaining healthy cells, skin, and vision.</p>
+        </section>
+        
+        
+        <div class="vitamins-grid">
+            <!-- Vitamin A -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin A</h3>
+                    <p>Retinol, Beta-Carotene</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin A is essential for vision, immune function, and cellular communication. It helps maintain healthy skin, teeth, and bones, and supports reproductive health.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Sweet Potato</span>
+                            <span class="food-item">Carrots</span>
+                            <span class="food-item">Spinach</span>
+                            <span class="food-item">Liver</span>
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Mangoes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 900 mcg RAE<br>Adult females: 700 mcg RAE</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Night blindness</li>
+                            <li>Dry eyes and skin</li>
+                            <li>Increased susceptibility to infections</li>
+                            <li>Poor wound healing</li>
+                            <li>Acne and breakouts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin D -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin D</h3>
+                    <p>Calciferol</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin D helps the body absorb calcium, promoting bone growth and health. It also plays a role in immune function, cell growth, and inflammation reduction.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Fatty Fish</span>
+                            <span class="food-item">Egg Yolks</span>
+                            <span class="food-item">Fortified Milk</span>
+                            <span class="food-item">Mushrooms</span>
+                            <span class="food-item">Fortified Cereals</span>
+                        </div>
+                        <p class="note">*Sunlight exposure is also a significant source of Vitamin D</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults up to 70 years: 600 IU (15 mcg)<br>Adults over 70 years: 800 IU (20 mcg)</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Bone pain and muscle weakness</li>
+                            <li>Increased risk of fractures</li>
+                            <li>Fatigue and tiredness</li>
+                            <li>Depression</li>
+                            <li>Hair loss</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B12 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B12</h3>
+                    <p>Cobalamin</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B12 is crucial for nerve tissue health, brain function, and the production of red blood cells. It also helps in the production of DNA.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Meat</span>
+                            <span class="food-item">Fish</span>
+                            <span class="food-item">Poultry</span>
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Dairy Products</span>
+                            <span class="food-item">Fortified Plant Milks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults: 2.4 mcg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Fatigue and weakness</li>
+                            <li>Megaloblastic anemia</li>
+                            <li>Numbness and tingling in hands and feet</li>
+                            <li>Memory problems and confusion</li>
+                            <li>Depression</li>
+                            <li>Mouth or tongue soreness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Vitamin C -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin C</h3>
+                    <p>Ascorbic Acid</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin C is a powerful antioxidant that helps protect cells from damage. It's essential for collagen production, wound healing, and immune system function.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Citrus Fruits</span>
+                            <span class="food-item">Bell Peppers</span>
+                            <span class="food-item">Strawberries</span>
+                            <span class="food-item">Kiwi</span>
+                            <span class="food-item">Broccoli</span>
+                            <span class="food-item">Tomatoes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 90 mg<br>Adult females: 75 mg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Scurvy (severe deficiency)</li>
+                            <li>Bleeding gums</li>
+                            <li>Poor wound healing</li>
+                            <li>Rough, dry skin</li>
+                            <li>Frequent infections</li>
+                            <li>Fatigue and weakness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin E -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin E</h3>
+                    <p>Tocopherol</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin E is a fat-soluble antioxidant that protects cells from oxidative damage. It supports immune function, cell signaling, and other metabolic processes.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Nuts & Seeds</span>
+                            <span class="food-item">Vegetable Oils</span>
+                            <span class="food-item">Spinach</span>
+                            <span class="food-item">Avocados</span>
+                            <span class="food-item">Wheat Germ</span>
+                            <span class="food-item">Sunflower Seeds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults: 15 mg (22.4 IU)</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Nerve and muscle damage</li>
+                            <li>Weakened immune system</li>
+                            <li>Vision problems</li>
+                            <li>Loss of body movement control</li>
+                            <li>Muscle weakness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin K -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin K</h3>
+                    <p>Phylloquinone, Menaquinones</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin K is essential for blood clotting and bone metabolism. It helps produce proteins needed for blood coagulation and bone health.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Leafy Greens</span>
+                            <span class="food-item">Broccoli</span>
+                            <span class="food-item">Brussels Sprouts</span>
+                            <span class="food-item">Cabbage</span>
+                            <span class="food-item">Fermented Foods</span>
+                            <span class="food-item">Soybeans</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 120 mcg<br>Adult females: 90 mcg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Easy bruising</li>
+                            <li>Excessive bleeding</li>
+                            <li>Heavy menstrual periods</li>
+                            <li>Blood in urine or stool</li>
+                            <li>Increased risk of fractures</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B1 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B1</h3>
+                    <p>Thiamine</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B1 plays a key role in energy metabolism and nerve function. It helps convert food into energy and is essential for proper heart and nervous system function.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Whole Grains</span>
+                            <span class="food-item">Pork</span>
+                            <span class="food-item">Beans</span>
+                            <span class="food-item">Nuts</span>
+                            <span class="food-item">Fortified Cereals</span>
+                            <span class="food-item">Sunflower Seeds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 1.2 mg<br>Adult females: 1.1 mg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Beriberi (severe deficiency)</li>
+                            <li>Fatigue and weakness</li>
+                            <li>Irritability</li>
+                            <li>Nerve damage</li>
+                            <li>Poor appetite</li>
+                            <li>Muscle wasting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B2 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B2</h3>
+                    <p>Riboflavin</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B2 is crucial for energy production, cellular function, and metabolism of fats, drugs, and steroids. It also helps maintain healthy skin, eyes, and nervous system.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Milk</span>
+                            <span class="food-item">Yogurt</span>
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Fortified Cereals</span>
+                            <span class="food-item">Almonds</span>
+                            <span class="food-item">Spinach</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 1.3 mg<br>Adult females: 1.1 mg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Sore throat</li>
+                            <li>Cracks at corners of mouth</li>
+                            <li>Swollen, red tongue</li>
+                            <li>Skin rashes</li>
+                            <li>Eye fatigue and sensitivity to light</li>
+                            <li>Anemia</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B3 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B3</h3>
+                    <p>Niacin</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B3 helps convert food into energy, supports proper nervous system function, and helps maintain healthy skin. It also plays a role in DNA repair and hormone production.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Chicken</span>
+                            <span class="food-item">Turkey</span>
+                            <span class="food-item">Tuna</span>
+                            <span class="food-item">Peanuts</span>
+                            <span class="food-item">Mushrooms</span>
+                            <span class="food-item">Brown Rice</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adult males: 16 mg NE<br>Adult females: 14 mg NE</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Pellagra (severe deficiency)</li>
+                            <li>Skin rashes or dermatitis</li>
+                            <li>Diarrhea</li>
+                            <li>Dementia</li>
+                            <li>Fatigue</li>
+                            <li>Depression</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B5 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B5</h3>
+                    <p>Pantothenic Acid</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B5 is essential for making blood cells and converting food into energy. It helps produce hormones and cholesterol, and is vital for maintaining a healthy digestive tract.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Avocados</span>
+                            <span class="food-item">Yogurt</span>
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Chicken</span>
+                            <span class="food-item">Mushrooms</span>
+                            <span class="food-item">Sweet Potatoes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults: 5 mg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Fatigue</li>
+                            <li>Insomnia</li>
+                            <li>Depression</li>
+                            <li>Irritability</li>
+                            <li>Digestive problems</li>
+                            <li>Numbness and tingling in hands and feet</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B7 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B7</h3>
+                    <p>Biotin</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B7 helps metabolize fats, carbohydrates, and proteins. It's essential for healthy hair, skin, and nails, and plays a role in cell growth and the metabolism of fatty acids.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Nuts</span>
+                            <span class="food-item">Whole Grains</span>
+                            <span class="food-item">Liver</span>
+                            <span class="food-item">Salmon</span>
+                            <span class="food-item">Avocados</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults: 30 mcg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Hair loss</li>
+                            <li>Brittle nails</li>
+                            <li>Skin rashes</li>
+                            <li>Fatigue</li>
+                            <li>Depression</li>
+                            <li>Muscle pain</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B6 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B6</h3>
+                    <p>Pyridoxine</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B6 is involved in over 100 enzyme reactions in the body. It plays a vital role in protein metabolism, red blood cell formation, and brain development.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Poultry</span>
+                            <span class="food-item">Fish</span>
+                            <span class="food-item">Chickpeas</span>
+                            <span class="food-item">Potatoes</span>
+                            <span class="food-item">Bananas</span>
+                            <span class="food-item">Fortified Cereals</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults 19-50 years: 1.3 mg<br>Men over 50: 1.7 mg<br>Women over 50: 1.5 mg</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Anemia</li>
+                            <li>Skin rashes</li>
+                            <li>Cracked corners of the mouth</li>
+                            <li>Depression and confusion</li>
+                            <li>Weakened immune system</li>
+                            <li>Peripheral neuropathy</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vitamin B9 -->
+            <div class="vitamin-card">
+                <div class="vitamin-header">
+                    <h3>Vitamin B9</h3>
+                    <p>Folate, Folic Acid</p>
+                </div>
+                
+                <div class="vitamin-content">
+                    <div class="vitamin-section">
+                        <h4>Function</h4>
+                        <p>Vitamin B9 is crucial for cell division and DNA synthesis. It's especially important during periods of rapid growth such as pregnancy and infancy. It also helps in the formation of red blood cells.</p>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Food Sources</h4>
+                        <p>Rich sources include:</p>
+                        <div class="food-sources">
+                            <span class="food-item">Leafy Greens</span>
+                            <span class="food-item">Legumes</span>
+                            <span class="food-item">Citrus Fruits</span>
+                            <span class="food-item">Avocado</span>
+                            <span class="food-item">Fortified Grains</span>
+                            <span class="food-item">Brussels Sprouts</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vitamin-section">
+                        <h4>Recommended Daily Intake</h4>
+                        <p>Adults: 400 mcg DFE<br>Pregnant women: 600 mcg DFE</p>
+                    </div>
+                    
+                    <div class="deficiency-symptoms">
+                        <h5>Deficiency Symptoms</h5>
+                        <ul>
+                            <li>Megaloblastic anemia</li>
+                            <li>Fatigue and weakness</li>
+                            <li>Shortness of breath</li>
+                            <li>Neural tube defects in developing fetuses</li>
+                            <li>Irritability</li>
+                            <li>Pale skin</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <h4>AI Diet Recommendation</h4>
+                        <p>Based on common deficiency patterns, here are personalized diet suggestions:</p>
+                        <a href="#" class="ai-btn">Get Personalized Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="ai-features">
+            <div class="feature-card">
+                <h3>Check Your Vitamin Levels</h3>
+                <p>Upload your blood test results to get a detailed analysis of your vitamin levels and personalized recommendations.</p>
+                <button class="feature-btn">Upload Report</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>Vitamin Deficiency Symptoms</h3>
+                <p>Describe your symptoms and our AI will suggest possible vitamin deficiencies that might be causing them.</p>
+                <button class="feature-btn">Analyze Symptoms</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>Personalized Vitamin Plan</h3>
+                <p>Get a customized plan to address your specific vitamin needs through diet rather than supplements.</p>
+                <button class="feature-btn">Get Plan</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script src="user-profile.js"></script>
+    <script src="search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const vitaminCards = document.querySelectorAll('.vitamin-card');
+            
+            // Only add event listeners to the vitamin headers
+            document.querySelectorAll('.vitamin-header').forEach(header => {
+                header.addEventListener('click', function(e) {
+                    // Prevent event bubbling
+                    e.stopPropagation();
+                    
+                    const card = this.parentElement;
+                    
+                    // Close all other cards first
+                    vitaminCards.forEach(otherCard => {
+                        if (otherCard !== card && otherCard.classList.contains('active')) {
+                            otherCard.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle the clicked card
+                    card.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

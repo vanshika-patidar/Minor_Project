@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .about-section {
+            background-color: rgba(255, 255, 255, 0.883);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .about-section p {
+            color: #272f30;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .mission-vision {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .mission, .vision {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #6c5ce7;
+        }
+        
+        .team-section {
+            margin-top: 40px;
+        }
+        
+        .team-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .team-member {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        
+        .team-member h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .mission-vision, .team-members {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="about.html" class="nav-btn active">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <h2>About NutriGuide</h2>
+            <p>NutriGuide was founded with a simple yet powerful mission: to help people address vitamin and nutrient deficiencies through natural food sources rather than relying on medicines.</p>
+            
+            <p>In today's fast-paced world, many people suffer from various nutrient deficiencies due to lifestyle choices, stress, and environmental factors. These deficiencies can lead to a range of health issues, from fatigue and weakened immunity to more serious conditions.</p>
+            
+            <p>Our platform leverages advanced AI technology to analyze symptoms and medical reports, providing personalized recommendations for dietary changes that can naturally address these deficiencies.</p>
+            
+            <div class="mission-vision">
+                <div class="mission">
+                    <h3>Our Mission</h3>
+                    <p>To empower individuals to take control of their nutritional health through education, personalized guidance, and natural food-based solutions.</p>
+                </div>
+                
+                <div class="vision">
+                    <h3>Our Vision</h3>
+                    <p>A world where people understand their bodies' nutritional needs and can address deficiencies through informed dietary choices, reducing dependency on supplements and medications.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2>How NutriGuide Works</h2>
+            <p>NutriGuide offers several ways to identify and address nutrient deficiencies:</p>
+            
+            <ol>
+                <li><strong>Symptom Analysis:</strong> Describe your symptoms, and our AI will suggest possible nutrient deficiencies based on scientific research.</li>
+                <li><strong>Report Scanner:</strong> Upload your medical reports, and our system will analyze them to identify deficiencies and imbalances.</li>
+                <li><strong>Personalized Diet Plans:</strong> Receive customized food recommendations and meal plans based on your specific needs, with options for both vegetarians and non-vegetarians.</li>
+                <li><strong>Educational Resources:</strong> Browse our extensive database of information about various nutrients, their functions, and food sources.</li>
+            </ol>
+        </section>
+        
+        <section class="about-section team-section">
+            <h2>Our Team</h2>
+            <p>NutriGuide is brought to you by a passionate team of nutritionists, healthcare professionals, and technology experts committed to improving global health through better nutrition.</p>
+            
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="images/vanshika.png" alt="Dr. Sarah Johnson">
+                    <h4>Vanshika Patidar</h4>
+                    <p>Developer</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src="images/sharad.png" alt="Dr. Michael Chen">
+                    <h4>Sharad Patidar</h4>
+                    <p>Developer</p>
+                </div>
+                
+                <!-- <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez">
+                    <h4>Emily Rodriguez</h4>
+                    <p>AI Research Lead</p>
+                </div> -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +91 12344-45671</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script src="user-profile.js"></script>
+</body>
+</html>

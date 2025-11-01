@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proteins - NutriGuide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nutrient-header {
+            background-color: #3498db;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nutrient-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nutrient-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .proteins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .protein-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .protein-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .protein-content {
+            display: none;
+            padding: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .protein-header {
+            padding: 20px;
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+        }
+        
+        .protein-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .protein-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .protein-header {
+            position: relative;
+        }
+        
+        .protein-header::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .protein-card.active .protein-header::after {
+            content: '-';
+        }
+        
+        .protein-card.active .protein-content {
+            display: block;
+            height: auto;
+        }
+        
+        .protein-info {
+            margin-bottom: 20px;
+        }
+        
+        .protein-info h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .protein-info p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .protein-info ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .protein-info li {
+            margin-bottom: 5px;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .food-item {
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        
+        .ai-recommendation {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .ai-recommendation h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .ai-recommendation p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .proteins-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nutrient-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>NutriGuide</h1>
+            <div id="slogan-container">
+                <p class="slogan">Let Food Be Your Medicine – Natural Cures for Vitamin Deficiencies!</p>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-btn">Home</a></li>
+                    <li><a href="symptoms.html" class="nav-btn">Symptom Checker</a></li>
+                    <li><a href="about.html" class="nav-btn">About</a></li>
+                    <li><a href="contact.html" class="nav-btn">Contact</a></li>
+                    <li><a href="login.html" class="nav-btn login-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="nutrient-header">
+            <h2>Proteins</h2>
+            <p>Proteins are the building blocks of life. They are essential for growth, repair, and maintenance of body tissues. Learn about different types of proteins and how they contribute to your health.</p>
+        </section>
+
+        <section class="proteins-grid">
+            <!-- Complete Proteins -->
+            <div class="protein-card">
+                <div class="protein-header">
+                    <h3>Complete Proteins</h3>
+                    <p>Contain all essential amino acids</p>
+                </div>
+                <div class="protein-content">
+                    <div class="protein-info">
+                        <h4>What are Complete Proteins?</h4>
+                        <p>Complete proteins contain all nine essential amino acids that your body cannot produce on its own. These proteins provide everything your body needs to build and repair tissues.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Muscle growth and repair</li>
+                            <li>Hormone and enzyme production</li>
+                            <li>Immune system support</li>
+                            <li>Provides all essential amino acids in one food</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Meat</span>
+                            <span class="food-item">Poultry</span>
+                            <span class="food-item">Fish</span>
+                            <span class="food-item">Eggs</span>
+                            <span class="food-item">Dairy</span>
+                            <span class="food-item">Quinoa</span>
+                            <span class="food-item">Soy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incomplete Proteins -->
+            <div class="protein-card">
+                <div class="protein-header">
+                    <h3>Incomplete Proteins</h3>
+                    <p>Missing one or more essential amino acids</p>
+                </div>
+                <div class="protein-content">
+                    <div class="protein-info">
+                        <h4>What are Incomplete Proteins?</h4>
+                        <p>Incomplete proteins lack one or more of the nine essential amino acids. They're still valuable but need to be combined with complementary proteins to provide all essential amino acids.</p>
+                        
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Often plant-based and high in fiber</li>
+                            <li>Lower in saturated fat</li>
+                            <li>Can be combined to create complete proteins</li>
+                            <li>Often more environmentally sustainable</li>
+                        </ul>
+                        
+                        <h4>Protein Combining:</h4>
+                        <p>Combining different incomplete proteins can create a complete protein profile. Common combinations include:</p>
+                        <ul>
+                            <li>Beans and rice</li>
+                            <li>Peanut butter on whole grain bread</li>
+                            <li>Hummus and pita</li>
+                        </ul>
+                        
+                        <h4>Food Sources:</h4>
+                        <div class="food-sources">
+                            <span class="food-item">Beans</span>
+                            <span class="food-item">Lentils</span>
+                            <span class="food-item">Nuts</span>
+                            <span class="food-item">Seeds</span>
+                            <span class="food-item">Grains</span>
+                            <span class="food-item">Vegetables</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protein Deficiency -->
+            <div class="protein-card">
+                <div class="protein-header">
+                    <h3>Protein Deficiency</h3>
+                    <p>Symptoms and prevention</p>
+                </div>
+                <div class="protein-content">
+                    <div class="protein-info">
+                        <h4>What is Protein Deficiency?</h4>
+                        <p>Protein deficiency occurs when your intake of protein is insufficient to meet your body's needs. Severe protein deficiency is rare in developed countries but can occur with certain dietary restrictions or health conditions.</p>
+                        
+                        <h4>Symptoms:</h4>
+                        <ul>
+                            <li>Muscle wasting and weakness</li>
+                            <li>Edema (swelling)</li>
+                            <li>Fatty liver</li>
+                            <li>Skin, hair, and nail problems</li>
+                            <li>Increased risk of infections</li>
+                            <li>Growth issues in children</li>
+                        </ul>
+                        
+                        <h4>Risk Factors:</h4>
+                        <ul>
+                            <li>Highly restrictive diets</li>
+                            <li>Eating disorders</li>
+                            <li>Digestive problems that impair protein absorption</li>
+                            <li>Increased protein needs (pregnancy, intense exercise)</li>
+                            <li>Chronic illness</li>
+                        </ul>
+                        
+                        <h4>Prevention:</h4>
+                        <p>Most adults need 0.8g of protein per kilogram of body weight daily. Athletes, pregnant women, and older adults may need more. Include a variety of protein sources in your diet and consider consulting a dietitian for personalized recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-recommendation">
+            <h4>Personalized Protein Recommendations</h4>
+            <p>Our AI can analyze your health profile, activity level, and dietary preferences to provide personalized recommendations for protein intake. Get a customized plan that ensures you're meeting your protein needs while supporting your health goals.</p>
+            <a href="#" class="ai-btn feature-btn">Get Personalized Recommendations</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NutriGuide</h2>
+                <p>Nourish Your Body, Enhance Your Life</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriguide.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Toggle protein cards
+        const proteinCards = document.querySelectorAll('.protein-card');
+        
+        proteinCards.forEach(card => {
+            const header = card.querySelector('.protein-header');
+            
+            header.addEventListener('click', () => {
+                // Close all other cards
+                proteinCards.forEach(otherCard => {
+                    if (otherCard !== card && otherCard.classList.contains('active')) {
+                        otherCard.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current card
+                card.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
